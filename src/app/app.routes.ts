@@ -39,6 +39,10 @@ export const routes: Routes = [
     }
   },
   {
+    path: 'demo',
+    loadChildren: () => import('./demo/demo.routes')
+  },
+  {
     path: '**',
     redirectTo: 'home'
   }
