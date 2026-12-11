@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ChatMessageComponent, MyMessageComponent, TypingLoaderComponent, TextMessageBoxComponent } from '@shared/components';
+import { ChatMessageComponent, MyMessageComponent, TypingLoaderComponent, TextMessageBoxComponent, SuggestionChipComponent } from '@shared/components';
+import { DEMO_SUGGESTIONS } from '@shared/demo-suggestions';
 import { Message } from '@shared/interfaces';
 import { ChatService } from '../../chat.service';
 
@@ -13,14 +14,22 @@ import { ChatService } from '../../chat.service';
     MyMessageComponent,
     TypingLoaderComponent,
     TextMessageBoxComponent,
+    SuggestionChipComponent,
   ],
   templateUrl: './chat-page.html',
 })
 export class ChatPage {
   public messages = signal<Message[]>([]);
   public isLoading = signal(false);
+  public readonly suggestion = DEMO_SUGGESTIONS['/chat/page'];
+  public chipVisible = signal(true);
 
   private chatService = inject(ChatService);
+
+  handleSuggestion() {
+    this.handleMessage(this.suggestion);
+    this.chipVisible.set(false);
+  }
 
   handleMessage( prompt: string ) {
     this.isLoading.set(true);

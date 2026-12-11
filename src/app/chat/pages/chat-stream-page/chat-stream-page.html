@@ -22,5 +22,9 @@
 
     <!-- MessageBox -->
     <app-text-message-box placeholder="Escribe aquí lo que deseas" (onMessage)="handleMessage($event)" />
+
+    @if (chipVisible()) {
+    <app-suggestion-chip [text]="suggestion" (send)="handleSuggestion()" />
+    }
   </div>
 </div>
