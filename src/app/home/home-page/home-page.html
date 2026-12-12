@@ -1,1 +1,74 @@
-<p>home-page works!</p>,
+<main>
+  @if (name(); as userName) {
+    <h1>Hola, {{ userName }} — {{ role() }}</h1>
+  }
+
+  @if (isLoading()) {
+    <p role="status" class="mt-4">Cargando resumen…</p>
+  } @else if (error(); as message) {
+    <p role="alert" class="mt-4 text-error">{{ message }}</p>
+  } @else if (summary(); as data) {
+    <section
+      aria-label="Resumen general"
+      class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      @for (card of statCards(); track card.label) {
+        <div class="stat rounded-box border border-base-300 bg-base-100 shadow-sm">
+          <div class="stat-title text-base-content">{{ card.label }}</div>
+          <div class="stat-value">{{ card.value }}</div>
+        </div>
+      }
+    </section>
+
+    <section aria-label="Próximas citas" class="mt-4">
+      <div class="card rounded-box border border-base-300 bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title">Próximas citas</h2>
+          @if (data.upcomingAppointments.length === 0) {
+            <p>No hay citas reservadas</p>
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="text-base-content">Doctor</th>
+                    <th scope="col" class="text-base-content">Especialidad</th>
+                    <th scope="col" class="text-base-content">Fecha</th>
+                    <th scope="col" class="text-base-content">Hora</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (appointment of data.upcomingAppointments; track $index) {
+                    <tr>
+                      <td>{{ appointment.doctorName }}</td>
+                      <td>{{ appointment.specialty }}</td>
+                      <td>{{ appointment.date }}</td>
+                      <td>{{ appointment.startTime }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Fechas disponibles" class="mt-4">
+      <div class="card rounded-box border border-base-300 bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title">Fechas disponibles</h2>
+          @if (data.availableDates.length === 0) {
+            <p>Sin disponibilidad en los próximos 14 días</p>
+          } @else {
+            <ul class="flex flex-wrap gap-2">
+              @for (date of data.availableDates; track date) {
+                <li class="badge badge-outline">{{ date }}</li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+    </section>
+  }
+</main>
