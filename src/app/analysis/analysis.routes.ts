@@ -26,7 +26,7 @@ const analysisRoutes: Routes = [
       },
       {
         path: '**',
-        redirectTo: 'login'
+        redirectTo: 'condition'
       }
     ]
   },

@@ -9,4 +9,8 @@ export const DEMO_SUGGESTIONS: Record<string, string> = {
   '/agent/appointment': 'Quiero agendar una cita para el {date}',
   '/agent/orchestrator': 'Orquesta un resumen de mi historia clínica',
   '/agent/routing': 'Tengo fiebre alta y dolor de garganta, ¿a qué especialidad voy?',
+  '/analysis/condition': 'Dame un resumen de la hipertensión arterial',
+  '/analysis/conditions': 'Lista condiciones relacionadas con el dolor torácico',
+  '/analysis/symptoms': 'Náuseas, mareo y fatiga desde hace 3 días',
+  '/analysis/classify': 'Tengo dolor de cabeza y fiebre desde ayer, clasifica mi consulta',
 };
