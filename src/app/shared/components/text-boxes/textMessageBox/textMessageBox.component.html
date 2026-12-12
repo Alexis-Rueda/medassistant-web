@@ -6,12 +6,12 @@
       <input type="text" autofocus
         class="input join-item flex w-full border rounded-xl  focus:outline-none focus:input-info pl-4 h-10"
         [placeholder]="placeholder" formControlName="prompt" [autocomplete]=" disableCorrections ? 'on':'off'"
-        [spellcheck]=" disableCorrections ? 'on':'off'" />
+        [spellcheck]=" disableCorrections ? 'on':'off'" [disabled]="disabled" />
     </div>
   </div>
 
   <div class="ml-4">
-    <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Enviar</button>
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid || disabled">Enviar</button>
   </div>
 
 </form>

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { environment } from '@environments/environment';
 import { ChatMessageComponent, MyMessageComponent, TypingLoaderComponent, TextMessageBoxComponent, SuggestionChipComponent } from '@shared/components';
 import { DEMO_SUGGESTIONS } from '@shared/demo-suggestions';
 import { Message } from '@shared/interfaces';
@@ -38,7 +39,7 @@ export class ChatStreamPage {
     this.messages.update( prev => [...prev, { text: prompt, isLLM: false }] );
     const messageIndex = this.messages().length;
 
-    this.chatService.sentChatStreamMessage({ prompt, model: 'gemini' }).subscribe({
+    this.chatService.sentChatStreamMessage({ prompt, model: environment.model }).subscribe({
       next: (text) => {
         this.streamStarted.set(true);
         this.messages.update( prev => [

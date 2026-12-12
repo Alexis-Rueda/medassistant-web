@@ -16,6 +16,7 @@ export class TextMessageBoxComponent {
 
   @Input() placeholder: string = '';
   @Input() disableCorrections: boolean = false;
+  @Input() disabled: boolean = false;
 
   @Output() onMessage = new EventEmitter<string>();
 

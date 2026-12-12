@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { environment } from '@environments/environment';
 import { ChatMessageComponent, MyMessageComponent, TypingLoaderComponent, TextMessageBoxComponent, SuggestionChipComponent } from '@shared/components';
 import { DEMO_SUGGESTIONS } from '@shared/demo-suggestions';
 import { Message } from '@shared/interfaces';
@@ -35,7 +36,7 @@ export class DiagnosePage {
     this.isLoading.set(true);
     this.messages.update( prev => [...prev, { text: prompt, isLLM: false }] );
 
-    this.chatService.sentDiagnoseMessage({ prompt: prompt, model: 'gemini' }).subscribe({
+    this.chatService.sentDiagnoseMessage({ prompt: prompt, model: environment.model }).subscribe({
       next: (response) => {
         this.messages.update( prev => [...prev, { text: response, isLLM: true }] );
         this.isLoading.set(false);
