@@ -6,7 +6,7 @@ export const DEMO_SUGGESTIONS: Record<string, string> = {
   '/chat/explain': 'Explica la diabetes tipo 2',
   '/chat/symptoms': 'Náuseas, mareo y fatiga desde hace 3 días',
   '/agent/open': '¿Qué es un agente de IA y cómo ayuda en salud?',
-  '/agent/appointment': 'Quiero agendar una cita para el {date}',
+  '/agent/appointment': 'Quiero una cita para cardiología para el {date}',
   '/agent/orchestrator': 'Orquesta un resumen de mi historia clínica',
   '/agent/routing': 'Tengo fiebre alta y dolor de garganta, ¿a qué especialidad voy?',
   '/analysis/condition': 'Dame un resumen de la hipertensión arterial',

@@ -1,8 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { environment } from '@environments/environment';
-import { ChatMessageComponent, MyMessageComponent, TypingLoaderComponent, TextMessageBoxComponent, SuggestionChipComponent } from '@shared/components';
+import {
+  ChatMessageComponent,
+  MyMessageComponent,
+  TypingLoaderComponent,
+  TextMessageBoxComponent,
+  SuggestionChipComponent,
+} from '@shared/components';
 import { DEMO_SUGGESTIONS } from '@shared/demo-suggestions';
 import { Message } from '@shared/interfaces';
 import { Observable } from 'rxjs';
@@ -25,13 +31,15 @@ export class AppointmentPage {
   public messages = signal<Message[]>([]);
   public isLoading = signal(false);
   public readonly showActions = signal(false);
-  public readonly suggestion = DEMO_SUGGESTIONS['/agent/appointment'];
+  public readonly suggestion = computed(() =>
+    DEMO_SUGGESTIONS['/agent/appointment'].replace('{date}', this.formatDatePlusTwo()),
+  );
   public chipVisible = signal(true);
 
   private agentService = inject(AgentService);
 
   handleSuggestion() {
-    this.handleMessage(this.suggestion);
+    this.handleMessage(this.suggestion());
     this.chipVisible.set(false);
   }
 
@@ -41,16 +49,19 @@ export class AppointmentPage {
 
     this.showActions.set(false);
     this.isLoading.set(true);
-    this.messages.update(prev => [...prev, { text: finalPrompt, isLLM: false }]);
+    this.messages.update((prev) => [...prev, { text: finalPrompt, isLLM: false }]);
 
     this.agentService.appointment({ prompt: finalPrompt, model: environment.model }).subscribe({
       next: (response) => {
-        this.messages.update(prev => [...prev, { text: response, isLLM: true }]);
+        this.messages.update((prev) => [...prev, { text: response, isLLM: true }]);
         this.isLoading.set(false);
         this.showActions.set(true);
       },
       error: () => {
-        this.messages.update(prev => [...prev, { text: 'No se pudo obtener una respuesta. Inténtalo de nuevo.', isLLM: true }]);
+        this.messages.update((prev) => [
+          ...prev,
+          { text: 'No se pudo obtener una respuesta. Inténtalo de nuevo.', isLLM: true },
+        ]);
         this.isLoading.set(false);
       },
     });
@@ -70,11 +81,14 @@ export class AppointmentPage {
 
     action$.subscribe({
       next: (response) => {
-        this.messages.update(prev => [...prev, { text: response, isLLM: true }]);
+        this.messages.update((prev) => [...prev, { text: response, isLLM: true }]);
         this.isLoading.set(false);
       },
       error: () => {
-        this.messages.update(prev => [...prev, { text: 'No se pudo obtener una respuesta. Inténtalo de nuevo.', isLLM: true }]);
+        this.messages.update((prev) => [
+          ...prev,
+          { text: 'No se pudo obtener una respuesta. Inténtalo de nuevo.', isLLM: true },
+        ]);
         this.isLoading.set(false);
       },
     });

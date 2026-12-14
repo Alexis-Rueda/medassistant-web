@@ -31,7 +31,7 @@
     <app-text-message-box placeholder="Escribe aquí lo que deseas" [disabled]="isLoading()" (onMessage)="handleMessage($event)" />
 
     @if (chipVisible()) {
-    <app-suggestion-chip [text]="suggestion" (send)="handleSuggestion()" />
+    <app-suggestion-chip [text]="suggestion()" (send)="handleSuggestion()" />
     }
   </div>
 </div>
