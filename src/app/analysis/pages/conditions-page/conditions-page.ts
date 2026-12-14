@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { AnalysisService } from '../../analysis.service';
 import { ConditionCardComponent } from '../../components';
 import {
@@ -27,14 +27,20 @@ export class ConditionsPage {
   public messages = signal<Message[]>([]);
   public isLoading = signal(false);
   public result = signal<ConditionSummary[] | null>(null);
-  public readonly suggestion = DEMO_SUGGESTIONS['/analysis/conditions'];
-  public chipVisible = signal(true);
+  public readonly chips = computed(() => {
+    const { related, unrelated } = DEMO_SUGGESTIONS['/analysis/conditions'];
+    return [
+      ...related.map((text, i) => ({ text, color: i === 0 ? ('primary' as const) : ('info' as const) })),
+      ...unrelated.map((text) => ({ text, color: 'warning' as const })),
+    ];
+  });
+  public hiddenChips = signal<Set<number>>(new Set());
 
   private analysisService = inject(AnalysisService);
 
-  handleSuggestion() {
-    this.handleMessage(this.suggestion);
-    this.chipVisible.set(false);
+  handleSuggestion(text: string, index: number) {
+    this.handleMessage(text);
+    this.hiddenChips.update((hidden) => new Set(hidden).add(index));
   }
 
   handleMessage(prompt: string) {

@@ -22,13 +22,13 @@ import { ChatService } from '../../chat.service';
 export class SymptomsPage {
   public messages = signal<Message[]>([]);
   public isLoading = signal(false);
-  public readonly suggestion = DEMO_SUGGESTIONS['/chat/symptoms'];
+  public readonly suggestions = DEMO_SUGGESTIONS['/chat/symptoms'].related;
   public chipVisible = signal(true);
 
   private chatService = inject(ChatService);
 
-  handleSuggestion() {
-    this.handleMessage(this.suggestion);
+  handleSuggestion(suggestion: string) {
+    this.handleMessage(suggestion);
     this.chipVisible.set(false);
   }
 

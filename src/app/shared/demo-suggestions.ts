@@ -1,16 +1,77 @@
-export const DEMO_SUGGESTIONS: Record<string, string> = {
-  '/chat/page': '¿Cuáles son los síntomas de la gripe?',
-  '/chat/stream': 'Explica qué es la hipertensión arterial',
-  '/chat/consult': 'Tengo dolor de cabeza y fiebre desde ayer, ¿qué me recomiendas?',
-  '/chat/diagnose': 'Dolor de pecho, falta de aire y sudoración fría, ¿qué puede ser?',
-  '/chat/explain': 'Explica la diabetes tipo 2',
-  '/chat/symptoms': 'Náuseas, mareo y fatiga desde hace 3 días',
-  '/agent/open': '¿Qué es un agente de IA y cómo ayuda en salud?',
-  '/agent/appointment': 'Quiero una cita para cardiología para el {date}',
-  '/agent/orchestrator': 'Orquesta un resumen de mi historia clínica',
-  '/agent/routing': 'Tengo fiebre alta y dolor de garganta, ¿a qué especialidad voy?',
-  '/analysis/condition': 'Dame un resumen de la hipertensión arterial',
-  '/analysis/conditions': 'Lista condiciones relacionadas con el dolor torácico',
-  '/analysis/symptoms': 'Náuseas, mareo y fatiga desde hace 3 días',
-  '/analysis/classify': 'Tengo dolor de cabeza y fiebre desde ayer, clasifica mi consulta',
+export type SuggestionSet = {
+  related: string[];
+  unrelated: string[];
+};
+
+export const DEMO_SUGGESTIONS: Record<string, SuggestionSet> = {
+  // chat — solo related (1 entrada), sin cambio de texto
+  '/chat/page': { related: ['¿Cuáles son los síntomas de la gripe?'], unrelated: [] },
+  '/chat/stream': { related: ['Explica qué es la hipertensión arterial'], unrelated: [] },
+  '/chat/consult': {
+    related: ['Tengo dolor de cabeza y fiebre desde ayer, ¿qué me recomiendas?'],
+    unrelated: [],
+  },
+  '/chat/diagnose': {
+    related: ['Dolor de pecho, falta de aire y sudoración fría, ¿qué puede ser?'],
+    unrelated: [],
+  },
+  '/chat/explain': { related: ['Explica la diabetes tipo 2'], unrelated: [] },
+  '/chat/symptoms': { related: ['Náuseas, mareo y fatiga desde hace 3 días'], unrelated: [] },
+
+  // agent — 2 related + 1 unrelated
+  '/agent/open': {
+    related: [
+      '¿Qué es un agente de IA y cómo ayuda en salud?',
+      '¿Qué herramientas externas puede usar un agente?',
+    ],
+    unrelated: ['¿Cuál es la receta del arroz con leche?'],
+  },
+  '/agent/appointment': {
+    related: [
+      'Quiero una cita para cardiología para el {date}',
+      'Necesito una cita con dermatología el {date}',
+    ],
+    unrelated: ['¿Cuánto pesa el planeta Tierra?'],
+  },
+  '/agent/orchestrator': {
+    related: [
+      'Orquesta un resumen de mi historia clínica',
+      'Coordina mis diagnósticos y síntomas en un informe',
+    ],
+    unrelated: ['Recomiéndame una serie para ver esta noche'],
+  },
+  '/agent/routing': {
+    related: [
+      'Tengo fiebre alta y dolor de garganta, ¿a qué especialidad voy?',
+      'Tengo dolor de espalda crónico, ¿a quién consulto?',
+    ],
+    unrelated: ['¿Cuántos días tiene el mes de febrero?'],
+  },
+
+  // analysis — 2 related + 1 unrelated
+  '/analysis/condition': {
+    related: ['Dame un resumen de la hipertensión arterial', 'Resume la diabetes tipo 2'],
+    unrelated: ['¿Cuál es el mejor café de la ciudad?'],
+  },
+  '/analysis/conditions': {
+    related: [
+      'Lista condiciones relacionadas con el dolor torácico',
+      'Condiciones asociadas a la fatiga crónica',
+    ],
+    unrelated: ['Traduce "good morning" al francés'],
+  },
+  '/analysis/symptoms': {
+    related: [
+      'Náuseas, mareo y fatiga desde hace 3 días',
+      'Dolor de cabeza intenso y visión borrosa desde ayer',
+    ],
+    unrelated: ['¿Cuánto cuesta un ticket de autobús?'],
+  },
+  '/analysis/classify': {
+    related: [
+      'Tengo dolor de cabeza y fiebre desde ayer, clasifica mi consulta',
+      'Necesito saber si mi consulta es sobre medicamentos',
+    ],
+    unrelated: ['¿Qué hora es en Tokio?'],
+  },
 };

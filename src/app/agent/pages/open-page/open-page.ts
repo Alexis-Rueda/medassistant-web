@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { environment } from '@environments/environment';
 import { ChatMessageComponent, MyMessageComponent, TypingLoaderComponent, TextMessageBoxComponent, SuggestionChipComponent } from '@shared/components';
@@ -23,14 +23,20 @@ import { AgentService } from '../../agent.service';
 export class OpenPage {
   public messages = signal<Message[]>([]);
   public isLoading = signal(false);
-  public readonly suggestion = DEMO_SUGGESTIONS['/agent/open'];
-  public chipVisible = signal(true);
+  public readonly chips = computed(() => {
+    const { related, unrelated } = DEMO_SUGGESTIONS['/agent/open'];
+    return [
+      ...related.map((text, i) => ({ text, color: i === 0 ? ('primary' as const) : ('info' as const) })),
+      ...unrelated.map((text) => ({ text, color: 'warning' as const })),
+    ];
+  });
+  public hiddenChips = signal<Set<number>>(new Set());
 
   private agentService = inject(AgentService);
 
-  handleSuggestion() {
-    this.handleMessage(this.suggestion);
-    this.chipVisible.set(false);
+  handleSuggestion(text: string, index: number) {
+    this.handleMessage(text);
+    this.hiddenChips.update((hidden) => new Set(hidden).add(index));
   }
 
   handleMessage(prompt: string) {

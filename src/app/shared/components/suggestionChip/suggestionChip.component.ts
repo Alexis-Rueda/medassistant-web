@@ -5,7 +5,8 @@ import { Component, input, output } from '@angular/core';
   template: `
     <button
       type="button"
-      class="btn btn-outline btn-sm rounded-full"
+      class="badge badge-{{ color() }} cursor-pointer"
+      [class.badge-outline]="color() !== 'warning'"
       (click)="send.emit()"
     >
       {{ text() }}
@@ -15,6 +16,8 @@ import { Component, input, output } from '@angular/core';
 export class SuggestionChipComponent {
 
   text = input.required<string>();
+
+  color = input<'primary' | 'info' | 'warning'>( 'primary' );
 
   send = output<void>();
 

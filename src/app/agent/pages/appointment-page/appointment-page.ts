@@ -31,16 +31,24 @@ export class AppointmentPage {
   public messages = signal<Message[]>([]);
   public isLoading = signal(false);
   public readonly showActions = signal(false);
-  public readonly suggestion = computed(() =>
-    DEMO_SUGGESTIONS['/agent/appointment'].replace('{date}', this.formatDatePlusTwo()),
-  );
-  public chipVisible = signal(true);
+  public readonly chips = computed(() => {
+    const { related, unrelated } = DEMO_SUGGESTIONS['/agent/appointment'];
+    const date = this.formatDatePlusTwo();
+    return [
+      ...related.map((text, i) => ({
+        text: text.replace('{date}', date),
+        color: i === 0 ? ('primary' as const) : ('info' as const),
+      })),
+      ...unrelated.map((text) => ({ text, color: 'warning' as const })),
+    ];
+  });
+  public hiddenChips = signal<Set<number>>(new Set());
 
   private agentService = inject(AgentService);
 
-  handleSuggestion() {
-    this.handleMessage(this.suggestion());
-    this.chipVisible.set(false);
+  handleSuggestion(text: string, index: number) {
+    this.handleMessage(text);
+    this.hiddenChips.update((hidden) => new Set(hidden).add(index));
   }
 
   handleMessage(prompt: string) {
@@ -55,7 +63,8 @@ export class AppointmentPage {
       next: (response) => {
         this.messages.update((prev) => [...prev, { text: response, isLLM: true }]);
         this.isLoading.set(false);
-        this.showActions.set(true);
+        // Solo mostrar confirm/cancel si la respuesta indica turno encontrado
+        this.showActions.set(response.toLowerCase().includes('turno'));
       },
       error: () => {
         this.messages.update((prev) => [

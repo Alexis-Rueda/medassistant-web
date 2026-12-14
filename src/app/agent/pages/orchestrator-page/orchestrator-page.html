@@ -23,8 +23,12 @@
     <!-- MessageBox -->
     <app-text-message-box placeholder="Escribe aquí lo que deseas" [disabled]="isLoading()" (onMessage)="handleMessage($event)" />
 
-    @if (chipVisible()) {
-    <app-suggestion-chip [text]="suggestion" (send)="handleSuggestion()" />
-    }
+    <div class="flex flex-wrap gap-2">
+      @for (chip of chips(); track $index) {
+      @if (!hiddenChips().has($index)) {
+      <app-suggestion-chip [text]="chip.text" [color]="chip.color" (send)="handleSuggestion(chip.text, $index)" />
+      }
+      }
+    </div>
   </div>
 </div>
