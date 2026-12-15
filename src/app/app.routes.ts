@@ -14,14 +14,14 @@ export const routes: Routes = [
       role: ['PATIENT', 'ADMIN']
     }
   },
-  {
-    path: 'chat',
-    loadChildren: () => import('./chat/chat.routes'),
-    canActivate: [canActivateAuthRole],
-    data: {
-      role: ['PATIENT', 'ADMIN']
-    }
-  },
+  // {
+  //   path: 'chat',
+  //   loadChildren: () => import('./chat/chat.routes'),
+  //   canActivate: [canActivateAuthRole],
+  //   data: {
+  //     role: ['PATIENT', 'ADMIN']
+  //   }
+  // },
   {
     path: 'agent',
     loadChildren: () => import('./agent/agent.routes'),

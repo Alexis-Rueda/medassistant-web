@@ -21,8 +21,8 @@ export const DEMO_SUGGESTIONS: Record<string, SuggestionSet> = {
   // agent — 2 related + 1 unrelated
   '/agent/open': {
     related: [
-      '¿Qué es un agente de IA y cómo ayuda en salud?',
-      '¿Qué herramientas externas puede usar un agente?',
+      'Me duele mucho el pecho y estoy nervioso. ¿Tengo algún antecedente cardíaco? ¿Hay turnos de cardiología disponibles para mañana?',
+      'Tengo fiebre alta y dolor de garganta, ¿a qué especialidad voy? ¿Hay algún especialista disponible para hoy?',
     ],
     unrelated: ['¿Cuál es la receta del arroz con leche?'],
   },
@@ -35,7 +35,7 @@ export const DEMO_SUGGESTIONS: Record<string, SuggestionSet> = {
   },
   '/agent/orchestrator': {
     related: [
-      'Orquesta un resumen de mi historia clínica',
+      'Me duele mucho el pecho y estoy nervioso',
       'Coordina mis diagnósticos y síntomas en un informe',
     ],
     unrelated: ['Recomiéndame una serie para ver esta noche'],
@@ -43,7 +43,7 @@ export const DEMO_SUGGESTIONS: Record<string, SuggestionSet> = {
   '/agent/routing': {
     related: [
       'Tengo fiebre alta y dolor de garganta, ¿a qué especialidad voy?',
-      'Tengo dolor de espalda crónico, ¿a quién consulto?',
+      'Me duele mucho el pecho y estoy nervioso',
     ],
     unrelated: ['¿Cuántos días tiene el mes de febrero?'],
   },

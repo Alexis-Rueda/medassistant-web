@@ -29,18 +29,18 @@ export class NavItems {
         { label: 'Home', route: '/home' }
       ]
     },
-    {
-      label: 'Chat',
-      route: '/chat/page',
-      children: [
-        { label: 'Chat Page', route: '/chat/page' },
-        { label: 'Chat Stream', route: '/chat/stream' },
-        { label: 'Consult', route: '/chat/consult' },
-        { label: 'Diagnose', route: '/chat/diagnose' },
-        { label: 'Explain', route: '/chat/explain' },
-        { label: 'Symptoms', route: '/chat/symptoms' }
-      ]
-    },
+    // {
+    //   label: 'Chat',
+    //   route: '/chat/page',
+    //   children: [
+    //     { label: 'Chat Page', route: '/chat/page' },
+    //     { label: 'Chat Stream', route: '/chat/stream' },
+    //     { label: 'Consult', route: '/chat/consult' },
+    //     { label: 'Diagnose', route: '/chat/diagnose' },
+    //     { label: 'Explain', route: '/chat/explain' },
+    //     { label: 'Symptoms', route: '/chat/symptoms' }
+    //   ]
+    // },
     {
       label: 'Agent',
       route: '/agent',
