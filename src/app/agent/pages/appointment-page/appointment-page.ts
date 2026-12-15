@@ -9,10 +9,14 @@ import {
   TextMessageBoxComponent,
   SuggestionChipComponent,
 } from '@shared/components';
+import { clear as clearStoredConversation, load, save } from '@shared/conversation-storage';
 import { DEMO_SUGGESTIONS } from '@shared/demo-suggestions';
 import { Message } from '@shared/interfaces';
+import Keycloak from 'keycloak-js';
 import { Observable } from 'rxjs';
 import { AgentService } from '../../agent.service';
+
+const ROUTE = '/agent/appointment';
 
 @Component({
   selector: 'app-appointment-page',
@@ -45,10 +49,34 @@ export class AppointmentPage {
   public hiddenChips = signal<Set<number>>(new Set());
 
   private agentService = inject(AgentService);
+  private keycloak = inject(Keycloak);
+
+  constructor() {
+    const stored = load(this.keycloak.tokenParsed?.sub, ROUTE);
+    if (stored) {
+      this.messages.set(stored.messages);
+      this.hiddenChips.set(new Set(stored.hiddenChips));
+    }
+  }
+
+  clearConversation() {
+    clearStoredConversation(this.keycloak.tokenParsed?.sub, ROUTE);
+    this.messages.set([]);
+    this.hiddenChips.set(new Set());
+  }
+
+  // showActions y isLoading no se persisten (decisión del spec)
+  private persist() {
+    save(this.keycloak.tokenParsed?.sub, ROUTE, {
+      messages: this.messages(),
+      hiddenChips: [...this.hiddenChips()],
+    });
+  }
 
   handleSuggestion(text: string, index: number) {
     this.handleMessage(text);
     this.hiddenChips.update((hidden) => new Set(hidden).add(index));
+    this.persist();
   }
 
   handleMessage(prompt: string) {
@@ -58,6 +86,7 @@ export class AppointmentPage {
     this.showActions.set(false);
     this.isLoading.set(true);
     this.messages.update((prev) => [...prev, { text: finalPrompt, isLLM: false }]);
+    this.persist();
 
     this.agentService.appointment({ prompt: finalPrompt, model: environment.model }).subscribe({
       next: (response) => {
@@ -65,6 +94,7 @@ export class AppointmentPage {
         this.isLoading.set(false);
         // Solo mostrar confirm/cancel si la respuesta indica turno encontrado
         this.showActions.set(response.toLowerCase().includes('turno'));
+        this.persist();
       },
       error: () => {
         this.messages.update((prev) => [
@@ -72,6 +102,7 @@ export class AppointmentPage {
           { text: 'No se pudo obtener una respuesta. Inténtalo de nuevo.', isLLM: true },
         ]);
         this.isLoading.set(false);
+        this.persist();
       },
     });
   }
@@ -92,6 +123,7 @@ export class AppointmentPage {
       next: (response) => {
         this.messages.update((prev) => [...prev, { text: response, isLLM: true }]);
         this.isLoading.set(false);
+        this.persist();
       },
       error: () => {
         this.messages.update((prev) => [
@@ -99,6 +131,7 @@ export class AppointmentPage {
           { text: 'No se pudo obtener una respuesta. Inténtalo de nuevo.', isLLM: true },
         ]);
         this.isLoading.set(false);
+        this.persist();
       },
     });
   }
