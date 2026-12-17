@@ -1,8 +1,10 @@
 export const environment = {
   keycloak: {
-    realm: '',
-    url: '',
-    clientId: ''
+    config: {
+      url: '',
+      realm: '',
+      clientId: ''
+    }
   },
   apiUrl: '/api',
   model: 'gemini',
